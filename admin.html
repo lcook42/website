@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - LC Repair</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+
+<div id="loginView" class="admin-login">
+  <form id="loginForm" class="login-card">
+    <h1>LC Repair Admin</h1>
+    <p>Enter your admin password to manage appointments.</p>
+    <div class="field">
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" autocomplete="current-password" required>
+    </div>
+    <button type="submit" class="btn btn-coral btn-block">Log In</button>
+    <p id="loginError" class="admin-error"></p>
+  </form>
+</div>
+
+<div id="dashView" class="admin-dash" hidden>
+  <header class="admin-header">
+    <div class="wrap admin-header-inner">
+      <h1>LC Repair <span>Admin</span></h1>
+      <div class="admin-header-actions">
+        <a href="index.html" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">View Site</a>
+        <button id="logoutBtn" type="button" class="btn btn-ghost btn-sm">Log Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap admin-main">
+    <section class="admin-panel">
+      <div class="admin-panel-head">
+        <h2>Add a Customer</h2>
+        <p>Manually add an appointment. It appears on your site once its status is Scheduled, En route, Diagnosing, or Completed.</p>
+      </div>
+      <form id="addForm" class="admin-form">
+        <div class="form-row">
+          <div class="field">
+            <label for="addName">Name</label>
+            <input id="addName" type="text" required>
+          </div>
+          <div class="field">
+            <label for="addPhone">Phone</label>
+            <input id="addPhone" type="tel">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="addJob">Job (shown on site)</label>
+            <input id="addJob" type="text" placeholder="e.g. Dryer, no heat" required>
+          </div>
+          <div class="field">
+            <label for="addArea">Neighborhood</label>
+            <input id="addArea" type="text" placeholder="e.g. Midtown">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="addStatus">Status</label>
+            <select id="addStatus"></select>
+          </div>
+          <div class="field">
+            <label for="addDetails">Details</label>
+            <input id="addDetails" type="text" placeholder="Optional notes">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-coral">Add Customer</button>
+        <p id="addMsg" class="admin-msg"></p>
+      </form>
+    </section>
+
+    <section class="admin-panel">
+      <div class="admin-panel-head">
+        <h2>All Appointments</h2>
+        <p><span class="dot dot-public"></span>Scheduled / En route / Diagnosing / Completed show on your site's Recent Appointments tile.<span class="dot dot-private"></span>New and Cancelled stay private.</p>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Job</th>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Area</th>
+              <th>Details</th>
+              <th>Source</th>
+              <th>Updated</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="appointmentsBody">
+            <tr><td colspan="9" class="admin-empty">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - LC Repair</title>
+<meta name="description" content="Learn about LC Repair and how house-call appointments work across Atlanta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.3.0/dist/maplibre-gl.css" crossorigin="">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="about">
+<div class="paper-tex"></div>
+
+<div data-site-header></div>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="status-line"><span class="pulse-dot"></span> Independent local repair service</div>
+      <h1>About <span class="accent">LC Repair</span></h1>
+      <p class="lede">I help homeowners across Atlanta with practical, affordable repairs that happen right at home.</p>
+    </div>
+  </section>
+
+  <div class="about-strip">
+    <div class="wrap about-inner">
+      <div class="about-avatar">L</div>
+      <p><strong>About Lena</strong> I’m a current senior studying Biomedical Engineering with a minor in Robotics at Georgia Tech. I spend my time fixing electronics, appliances, and household items around Atlanta, and I bring that same hands-on troubleshooting to every appointment. Because I work independently, there is no storefront overhead, so I can keep things straightforward and affordable. I take every job seriously because it directly supports my work and helps people get their home life back on track.</p>
+    </div>
+  </div>
+
+  <section class="process" style="padding:80px 0;">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">How It Works</div>
+        <h2>A simple, four-step process.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-num">1</div>
+          <h4>Reach out</h4>
+          <p>Send a quick description of the issue and your neighborhood.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">2</div>
+          <h4>Get an estimate</h4>
+          <p>You receive a clear price range before anything is scheduled.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">3</div>
+          <h4>I come to you</h4>
+          <p>I come to your location with the tools needed for common repairs.</p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">4</div>
+          <h4>Approved repair</h4>
+          <p>Payment happens after the work is complete and approved by you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad" id="areas">
+    <div class="wrap area-wrap">
+      <div class="reveal">
+        <div class="eyebrow">Where I Go</div>
+        <h2 style="margin-top:14px; font-size:clamp(28px,3.4vw,38px);">Serving the greater Atlanta metro area.</h2>
+        <p style="color:var(--ink-700); margin-top:16px; margin-bottom:26px; max-width:460px;">Coverage often extends past the listed neighborhoods. Reach out with your location and I'll confirm.</p>
+        <div class="area-list">
+          <span>Midtown</span><span>Buckhead</span>
+          <span>Old Fourth Ward</span><span>Inman Park</span>
+          <span>Decatur</span><span>East Atlanta</span>
+          <span>Sandy Springs</span><span>Brookhaven</span>
+          <span>Grant Park</span><span>West End</span>
+          <span>East Point</span><span>Smyrna</span>
+        </div>
+      </div>
+      <div class="map-card reveal">
+        <div id="service-map" aria-label="Atlanta service area map"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-site-footer></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet-providers@2.0.0/leaflet-providers.js" crossorigin=""></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
+<script src="https://unpkg.com/maplibre-gl@6.3.0/dist/maplibre-gl.js" crossorigin=""></script>
+<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js" crossorigin=""></script>
+<script src="app.js" defer></script>
+</body>
+</html>

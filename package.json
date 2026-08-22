@@ -1,0 +1,8 @@
+{
+  "name": "lc-repair-site",
+  "private": true,
+  "description": "LC Repair static site with Netlify Functions backend for appointment management.",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

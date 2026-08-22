@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - LC Repair</title>
+<meta name="description" content="Request a house-call repair appointment in metro Atlanta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="contact">
+<div class="paper-tex"></div>
+
+<div data-site-header></div>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="status-line"><span class="pulse-dot"></span> Fastest response by phone or text</div>
+      <h1>Request an <span class="accent">Appointment</span></h1>
+      <p class="lede">Share your issue and location, and I'll follow up with a quote and the next available time.</p>
+    </div>
+  </section>
+
+  <section class="pad" id="contact">
+    <div class="wrap">
+      <div class="contact-wrap reveal">
+        <div class="contact-side">
+          <h3>Contact Information</h3>
+          <p>Phone is generally the fastest way to reach me for scheduling.</p>
+          <div class="contact-line"><div><strong>(706) 461-9976</strong><span>call or text</span></div></div>
+          <div class="contact-line"><div><strong>lena.a.cook@gmail.com</strong><span>response within 24 hours</span></div></div>
+          <div class="contact-line"><div><strong>Based in downtown Atlanta</strong><span>serving greater metro Atlanta</span></div></div>
+          <div class="hours-box">
+            <div class="hours-row"><b>Weekdays</b><span>afternoons and evenings</span></div>
+            <div class="hours-row"><b>Weekends</b><span>flexible availability</span></div>
+            <div class="hours-row"><b>Exam periods</b><span>limited availability</span></div>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <form id="bookingForm">
+            <div class="form-row">
+              <div class="field">
+                <label for="fname">Your Name</label>
+                <input id="fname" type="text" placeholder="Jordan Smith" required>
+              </div>
+              <div class="field">
+                <label for="fphone">Phone Number</label>
+                <input id="fphone" type="tel" placeholder="(404) 555-0100" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="fitem">What Needs Fixing</label>
+                <select id="fitem">
+                  <option>Electronics / Computer</option>
+                  <option>Appliance</option>
+                  <option>Smart Home / Wi-Fi</option>
+                  <option>Furniture / Something Mechanical</option>
+                  <option>Small Appliance</option>
+                  <option>Not sure, just ask me</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fneigh">Neighborhood</label>
+                <input id="fneigh" type="text" placeholder="e.g. Midtown">
+              </div>
+            </div>
+            <div class="field full" style="margin-bottom:16px;">
+              <label for="fdetails">What is going on?</label>
+              <textarea id="fdetails" placeholder="What's broken, and what's it doing or not doing?"></textarea>
+            </div>
+            <div class="form-foot">
+              <button type="submit" class="btn btn-coral">Request Appointment</button>
+              <p>No payment required to request an estimate.</p>
+            </div>
+            <div class="form-msg" id="formMsg"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-site-footer></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
