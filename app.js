@@ -39,8 +39,7 @@ const SHARED_FOOTER = `
       <a href="index.html#faq">FAQ</a>
     </nav>
     <div class="foot-bottom">
-      <span>© 2026 LC Repair - Atlanta, GA</span>
-      <span class="placeholder-note">Template build - business name, contact info and copy are placeholders.</span>
+      <span>LC Repair - Atlanta, GA</span>
     </div>
   </div>
 </footer>
