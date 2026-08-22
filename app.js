@@ -31,6 +31,13 @@ const SHARED_HEADER = `
 const SHARED_FOOTER = `
 <footer>
   <div class="wrap">
+    <nav class="foot-links" aria-label="Site pages">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
     <div class="foot-bottom">
       <span>© 2026 LC Repair - Atlanta, GA</span>
       <span class="placeholder-note">Template build - business name, contact info and copy are placeholders.</span>
