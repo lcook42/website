@@ -8,9 +8,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" crossorigin="">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.3.0/dist/maplibre-gl.css" crossorigin="">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page="home">
@@ -50,182 +47,6 @@
           <span class="live" data-appointments-live>LIVE DATA</span>
         </div>
         <div data-recent-appointments></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT STRIP -->
-  <div class="about-strip">
-    <div class="wrap about-inner">
-      <div class="about-avatar">L</div>
-      <p><strong>About Lena</strong> I'm a current senior studying Biomedical Engineering with a minor in Robotics at Georgia Tech. I've been repairing my own electronics, appliances, and household items for years, and I bring that same hands-on troubleshooting to every appointment. Because I work independently, there is no shop overhead, so I can keep pricing lower than a traditional repair company. The money goes straight back into rent and tuition, and I take every appointment seriously because of it.</p>
-    </div>
-  </div>
-
-  <!-- SERVICES -->
-  <section class="pad" id="services">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="eyebrow">What I Fix</div>
-        <h2>If it's broken, there's a good chance I can help.</h2>
-        <p>My background in biomedical engineering and robotics means I'm comfortable working through unfamiliar problems methodically. If you're not sure whether I can handle your specific item, just ask. I'll give you an honest answer.</p>
-      </div>
-
-      <div class="services-grid">
-        <div class="svc-card reveal">
-          <div class="svc-icon ic-1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          </div>
-          <h3>Electronics &amp; Computers</h3>
-          <p>Laptops, TVs, monitors, and game consoles, including power issues, damaged ports, and common hardware failures.</p>
-          <div class="from">DIAGNOSTIC FROM $30</div>
-        </div>
-
-        <div class="svc-card reveal">
-          <div class="svc-icon ic-2">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2"/><path d="M6 12v10"/><path d="M18 12v10"/><path d="M4 22h16"/></svg>
-          </div>
-          <h3>Appliances</h3>
-          <p>Washers, dryers, dishwashers, and refrigerators. Leaks, heating issues, and unusual noises are common jobs.</p>
-          <div class="from">DIAGNOSTIC FROM $35</div>
-        </div>
-
-        <div class="svc-card reveal">
-          <div class="svc-icon ic-3">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 2a10 10 0 0 1 10 10h-10z"/></svg>
-          </div>
-          <h3>Smart Home &amp; Wi‑Fi</h3>
-          <p>Thermostats, cameras, dead Wi‑Fi zones, and devices that won't pair. This is one of my favorite things to troubleshoot.</p>
-          <div class="from">VISIT FROM $25</div>
-        </div>
-
-        <div class="svc-card reveal">
-          <div class="svc-icon ic-4">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 11v5a2 2 0 0 0 2 2h1v3h2v-3h10v3h2v-3h1a2 2 0 0 0 2-2v-5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/></svg>
-          </div>
-          <h3>Furniture &amp; Mechanical</h3>
-          <p>Recliner motors, adjustable bed frames, and garage door hardware. Most mechanical repairs are within scope.</p>
-          <div class="from">DIAGNOSTIC FROM $25</div>
-        </div>
-
-        <div class="svc-card reveal">
-          <div class="svc-icon ic-5">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.9 4.9 1.4 1.4"/><path d="m17.7 17.7 1.4 1.4"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m4.9 19.1 1.4-1.4"/><path d="m17.7 6.3 1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>
-          </div>
-          <h3>Small Appliances</h3>
-          <p>Vacuums, microwaves, coffee makers, and blenders. These are straightforward repairs that usually don't need a shop visit.</p>
-          <div class="from">DIAGNOSTIC FROM $20</div>
-        </div>
-
-        <div class="svc-card reveal">
-          <div class="svc-icon ic-6">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-          </div>
-          <h3>Priority Appointments</h3>
-          <p>For urgent situations, reach out and I'll do my best to accommodate a same-day or next-day visit.</p>
-          <div class="from">CONTACT TO CHECK AVAILABILITY</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section class="process" id="process">
-    <div class="wrap" style="padding:80px 0;">
-      <div class="sec-head reveal">
-        <div class="eyebrow">How It Works</div>
-        <h2>A simple, four-step process.</h2>
-      </div>
-      <div class="steps">
-        <div class="step reveal">
-          <div class="step-num">1</div>
-          <h4>Reach out</h4>
-          <p>Describe the issue through the form or by phone. A photo or video is helpful if you have one.</p>
-        </div>
-        <div class="step reveal">
-          <div class="step-num">2</div>
-          <h4>Receive an estimate</h4>
-          <p>You'll get an upfront price range before any appointment is scheduled, so there are no surprise charges.</p>
-        </div>
-        <div class="step reveal">
-          <div class="step-num">3</div>
-          <h4>I come to you</h4>
-          <p>Appointments are typically available within a day or two, based on my current schedule.</p>
-        </div>
-        <div class="step reveal">
-          <div class="step-num">4</div>
-          <h4>Pay once it's resolved</h4>
-          <p>Venmo, Cash App, or cash are all accepted. Payment is only collected once the work is complete and approved.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICE AREA -->
-  <section class="pad" id="areas">
-    <div class="wrap area-wrap">
-      <div class="reveal">
-        <div class="eyebrow">Where I Go</div>
-        <h2 style="margin-top:14px; font-size:clamp(28px,3.4vw,38px);">Serving the greater Atlanta metro area.</h2>
-        <p style="color:var(--ink-700); margin-top:16px; margin-bottom:26px; max-width:460px;">I don't operate out of a fixed shop location, so coverage extends beyond the neighborhoods listed below. If yours isn't shown, reach out and I'll confirm availability.</p>
-        <div class="area-list">
-          <span>Midtown</span><span>Buckhead</span>
-          <span>Old Fourth Ward</span><span>Inman Park</span>
-          <span>Decatur</span><span>East Atlanta</span>
-          <span>Sandy Springs</span><span>Brookhaven</span>
-          <span>Grant Park</span><span>West End</span>
-          <span>East Point</span><span>Smyrna</span>
-        </div>
-      </div>
-      <div class="map-card reveal">
-        <div id="service-map" aria-label="Atlanta service area map"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRICING -->
-  <section class="pad" id="pricing" style="background:var(--cream-dim); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="eyebrow">Pricing</div>
-        <h2>Straightforward, competitive pricing.</h2>
-        <p>Operating independently means lower overhead than a traditional repair company, which translates to lower rates for you. Every appointment starts with a flat diagnostic fee, which is credited toward the repair if you choose to move forward.</p>
-      </div>
-      <div class="pricing-grid">
-        <div class="price-card reveal">
-          <h3>Diagnostic Visit</h3>
-          <div class="price">$30<span>/visit</span></div>
-          <div class="price-note">Credited toward the repair cost</div>
-          <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>In-person inspection</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Clear, itemized repair estimate</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Appointments within 1 to 3 days</li>
-          </ul>
-          <a href="contact.html" class="btn btn-ghost btn-block">Book This</a>
-        </div>
-        <div class="price-card feat reveal">
-          <span class="flag">Most Common</span>
-          <h3>Same-Visit Repair</h3>
-          <div class="price">$50<span>/visit</span></div>
-          <div class="price-note">Credited toward the repair cost</div>
-          <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Everything in the Diagnostic Visit</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Common tools and parts on hand</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Most repairs completed in one visit</li>
-          </ul>
-          <a href="contact.html" class="btn btn-coral btn-block">Book This</a>
-        </div>
-        <div class="price-card reveal">
-          <h3>Priority Visit</h3>
-          <div class="price">$65<span>/visit</span></div>
-          <div class="price-note">Subject to availability</div>
-          <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Same-day arrival when possible</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Evenings and weekends available</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Confirm availability before booking</li>
-          </ul>
-          <a href="contact.html" class="btn btn-ghost btn-block">Check Availability</a>
-        </div>
       </div>
     </div>
   </section>
@@ -313,78 +134,17 @@
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section class="pad" id="contact">
+  <!-- BOTTOM CTA -->
+  <section class="pad" style="text-align:center;">
     <div class="wrap">
-      <div class="sec-head reveal">
-        <div class="eyebrow">Get In Touch</div>
-        <h2>Schedule an appointment.</h2>
-        <p>Complete the form below or reach out directly. I'll follow up with an estimated price and the next available time.</p>
+      <div class="sec-head reveal" style="margin:0 auto;">
+        <h2>Ready to get something fixed?</h2>
+        <p>Request an appointment, browse full service categories and pricing, or learn more about how it all works.</p>
       </div>
-
-      <div class="contact-wrap reveal">
-        <div class="contact-side">
-          <h3>Contact Information</h3>
-          <p>Phone is generally the fastest way to reach me for scheduling.</p>
-          <div class="contact-line">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <div><strong>(706) 461-9976</strong><span>call or text</span></div>
-          </div>
-          <div class="contact-line">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            <div><strong>lena.a.cook@gmail.com</strong><span>response within 24 hours</span></div>
-          </div>
-          <div class="contact-line">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <div><strong>Based in downtown Atlanta</strong><span>serving greater metro Atlanta</span></div>
-          </div>
-          <div class="hours-box">
-            <div class="hours-row"><b>Weekdays</b><span>afternoons &amp; evenings</span></div>
-            <div class="hours-row"><b>Weekends</b><span>flexible availability</span></div>
-            <div class="hours-row"><b>Exam periods</b><span>limited availability</span></div>
-          </div>
-        </div>
-
-        <div class="contact-form">
-          <form id="bookingForm">
-            <div class="form-row">
-              <div class="field">
-                <label for="fname">Your Name</label>
-                <input id="fname" type="text" placeholder="Jordan Smith" required>
-              </div>
-              <div class="field">
-                <label for="fphone">Phone</label>
-                <input id="fphone" type="tel" placeholder="(404) 555-0100" required>
-              </div>
-            </div>
-            <div class="form-row">
-              <div class="field">
-                <label for="fitem">What Needs Fixing</label>
-                <select id="fitem">
-                  <option>Electronics / Computer</option>
-                  <option>Appliance</option>
-                  <option>Smart Home / Wi‑Fi</option>
-                  <option>Furniture / Something Mechanical</option>
-                  <option>Small Appliance</option>
-                  <option>Not sure, just ask me</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="fneigh">Neighborhood</label>
-                <input id="fneigh" type="text" placeholder="e.g. Midtown">
-              </div>
-            </div>
-            <div class="field full" style="margin-bottom:16px;">
-              <label for="fdetails">What's Going On</label>
-              <textarea id="fdetails" placeholder="What's broken, and what's it doing (or not doing)?"></textarea>
-            </div>
-            <div class="form-foot">
-              <button type="submit" class="btn btn-coral">Request Appointment</button>
-              <p>No payment required to request an estimate.</p>
-            </div>
-            <div class="form-msg" id="formMsg">✓ Request received. This is a template form, so connect it to your email or a form service like Formspree to receive live submissions.</div>
-          </form>
-        </div>
+      <div class="hero-actions" style="justify-content:center; margin-top:24px;">
+        <a href="contact.html" class="btn btn-coral">Request a Free Quote</a>
+        <a href="services.html" class="btn btn-ghost">See Services &amp; Pricing</a>
+        <a href="about.html" class="btn btn-ghost">About Lena</a>
       </div>
     </div>
   </section>
@@ -393,11 +153,6 @@
 
 <div data-site-footer></div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="https://unpkg.com/leaflet-providers@2.0.0/leaflet-providers.js" crossorigin=""></script>
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" crossorigin=""></script>
-<script src="https://unpkg.com/maplibre-gl@6.3.0/dist/maplibre-gl.js" crossorigin=""></script>
-<script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js" crossorigin=""></script>
 <script src="app.js" defer></script>
 
 </body>
