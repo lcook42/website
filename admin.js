@@ -10,6 +10,7 @@ const addForm = document.getElementById('addForm');
 const addMsg = document.getElementById('addMsg');
 const addStatusSelect = document.getElementById('addStatus');
 const appointmentsBody = document.getElementById('appointmentsBody');
+const reviewsBody = document.getElementById('reviewsBody');
 
 function getToken() {
   return localStorage.getItem(TOKEN_KEY) || '';
@@ -45,6 +46,7 @@ function showDashboard() {
   loginView.hidden = true;
   dashView.hidden = false;
   loadAppointments();
+  loadReviews();
 }
 
 function clearChildren(node) {
@@ -233,6 +235,100 @@ appointmentsBody.addEventListener('click', async (e) => {
     if (error.message !== 'Unauthorized') alert('Could not delete that appointment. Please try again.');
   }
 });
+
+function buildReviewRow(review) {
+  const tr = document.createElement('tr');
+  tr.dataset.id = review.id;
+
+  const ratingTd = document.createElement('td');
+  const ratingBadge = document.createElement('span');
+  const isPublic = review.rating === 5;
+  ratingBadge.className = isPublic ? 'source-badge' : 'source-badge manual';
+  ratingBadge.textContent = `${review.rating}★${isPublic ? ' · Public' : ''}`;
+  ratingTd.appendChild(ratingBadge);
+  tr.appendChild(ratingTd);
+
+  const nameTd = document.createElement('td');
+  nameTd.textContent = review.name || '—';
+  tr.appendChild(nameTd);
+
+  const locTd = document.createElement('td');
+  locTd.textContent = review.location || '—';
+  tr.appendChild(locTd);
+
+  const textTd = document.createElement('td');
+  textTd.className = 'details-cell';
+  textTd.title = review.text || '';
+  textTd.textContent = review.text || '—';
+  tr.appendChild(textTd);
+
+  const submittedTd = document.createElement('td');
+  submittedTd.className = 'updated-cell';
+  submittedTd.textContent = formatUpdatedAt(review.submittedAt);
+  tr.appendChild(submittedTd);
+
+  const actionTd = document.createElement('td');
+  const deleteBtn = document.createElement('button');
+  deleteBtn.type = 'button';
+  deleteBtn.className = 'delete-btn';
+  deleteBtn.dataset.action = 'delete-review';
+  deleteBtn.textContent = 'Delete';
+  actionTd.appendChild(deleteBtn);
+  tr.appendChild(actionTd);
+
+  return tr;
+}
+
+function renderReviews(reviews) {
+  clearChildren(reviewsBody);
+  if (!reviews.length) {
+    reviewsBody.appendChild(emptyRow(6, 'No reviews submitted yet.'));
+    return;
+  }
+  reviews.forEach((review) => reviewsBody.appendChild(buildReviewRow(review)));
+}
+
+async function loadReviews() {
+  if (!reviewsBody) return;
+  clearChildren(reviewsBody);
+  reviewsBody.appendChild(emptyRow(6, 'Loading…'));
+  try {
+    const response = await authedFetch('/api/reviews');
+    if (!response.ok) throw new Error('Failed to load reviews');
+    const payload = await response.json();
+    renderReviews(Array.isArray(payload.reviews) ? payload.reviews : []);
+  } catch (error) {
+    if (error.message !== 'Unauthorized') {
+      clearChildren(reviewsBody);
+      reviewsBody.appendChild(emptyRow(6, 'Could not load reviews. Try refreshing.'));
+    }
+  }
+}
+
+async function deleteReview(id) {
+  const response = await authedFetch(`/api/review?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+  if (!response.ok) throw new Error('Delete failed');
+}
+
+if (reviewsBody) {
+  reviewsBody.addEventListener('click', async (e) => {
+    if (e.target.dataset.action !== 'delete-review') return;
+    const row = e.target.closest('tr');
+    const id = row?.dataset.id;
+    if (!id) return;
+    if (!confirm('Delete this review? This cannot be undone.')) return;
+
+    try {
+      await deleteReview(id);
+      row.remove();
+      if (!reviewsBody.querySelector('tr')) {
+        renderReviews([]);
+      }
+    } catch (error) {
+      if (error.message !== 'Unauthorized') alert('Could not delete that review. Please try again.');
+    }
+  });
+}
 
 loginForm.addEventListener('submit', async (e) => {
   e.preventDefault();

@@ -384,12 +384,160 @@ function initBookingForm() {
   });
 }
 
+function buildReviewCard(review) {
+  const card = document.createElement('div');
+  card.className = 'testi-card reveal in';
+
+  const stars = document.createElement('div');
+  stars.className = 'stars';
+  for (let i = 0; i < 5; i += 1) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'currentColor');
+    const polygon = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+    polygon.setAttribute('points', '12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9');
+    svg.appendChild(polygon);
+    stars.appendChild(svg);
+  }
+
+  const quote = document.createElement('p');
+  quote.textContent = `"${review.text}"`;
+
+  const who = document.createElement('div');
+  who.className = 'testi-who';
+  const avatar = document.createElement('div');
+  avatar.className = 'avatar';
+  avatar.textContent = (review.name || '?').trim().charAt(0).toUpperCase() || '?';
+  const nameWrap = document.createElement('div');
+  const name = document.createElement('div');
+  name.className = 'name';
+  name.textContent = review.name || 'Anonymous';
+  nameWrap.appendChild(name);
+  if (review.location) {
+    const loc = document.createElement('div');
+    loc.className = 'loc';
+    loc.textContent = review.location;
+    nameWrap.appendChild(loc);
+  }
+  who.appendChild(avatar);
+  who.appendChild(nameWrap);
+
+  card.appendChild(stars);
+  card.appendChild(quote);
+  card.appendChild(who);
+  return card;
+}
+
+async function initReviews() {
+  const listMount = document.querySelector('[data-reviews-list]');
+  if (!listMount) return;
+
+  async function loadReviews() {
+    listMount.replaceChildren();
+    let reviews = [];
+    try {
+      const response = await fetch('/api/public-reviews', { cache: 'no-store' });
+      if (response.ok) {
+        const payload = await response.json();
+        if (Array.isArray(payload.reviews)) reviews = payload.reviews;
+      }
+    } catch (error) {
+      console.warn('Reviews API unavailable.', error);
+    }
+
+    if (reviews.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'testi-empty';
+      empty.textContent = 'No reviews yet — want to be the first?';
+      listMount.appendChild(empty);
+      return;
+    }
+
+    reviews.forEach((review) => listMount.appendChild(buildReviewCard(review)));
+  }
+
+  loadReviews();
+
+  const openBtn = document.getElementById('openReviewForm');
+  const formWrap = document.getElementById('reviewFormWrap');
+  const form = document.getElementById('reviewForm');
+  const starPicker = document.getElementById('starPicker');
+  const reviewMsg = document.getElementById('reviewMsg');
+  if (!openBtn || !formWrap || !form || !starPicker) return;
+
+  let selectedRating = 0;
+  const starButtons = Array.from(starPicker.querySelectorAll('.star-btn'));
+
+  function paintStars(value) {
+    starButtons.forEach((btn) => {
+      btn.classList.toggle('is-active', Number(btn.dataset.value) <= value);
+    });
+  }
+
+  starPicker.addEventListener('click', (e) => {
+    const btn = e.target.closest('.star-btn');
+    if (!btn) return;
+    selectedRating = Number(btn.dataset.value);
+    paintStars(selectedRating);
+  });
+
+  openBtn.addEventListener('click', () => {
+    formWrap.hidden = !formWrap.hidden;
+    if (!formWrap.hidden) formWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!reviewMsg) return;
+    reviewMsg.classList.remove('show');
+
+    if (selectedRating < 1) {
+      reviewMsg.textContent = 'Please select a star rating.';
+      reviewMsg.classList.add('show');
+      return;
+    }
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+
+    const payload = {
+      name: document.getElementById('revName')?.value.trim() || '',
+      location: document.getElementById('revLoc')?.value.trim() || '',
+      rating: selectedRating,
+      text: document.getElementById('revText')?.value.trim() || ''
+    };
+
+    try {
+      const response = await fetch('/api/submit-review', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!response.ok) throw new Error('Request failed');
+
+      form.reset();
+      selectedRating = 0;
+      paintStars(0);
+      reviewMsg.textContent = 'Thanks for the feedback! 5-star reviews appear on this page shortly.';
+      reviewMsg.classList.add('show');
+      loadReviews();
+    } catch (error) {
+      console.error('Review submission failed.', error);
+      reviewMsg.textContent = 'Something went wrong submitting your review — please try again in a moment.';
+      reviewMsg.classList.add('show');
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   injectSharedLayout();
   setActiveNav();
   initReveal();
   initFaq();
   initRecentAppointments();
+  initReviews();
   initServiceMap();
   initMobileNav();
   initBookingForm();

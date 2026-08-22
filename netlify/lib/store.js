@@ -1,19 +1,27 @@
 const { getStore } = require('@netlify/blobs');
 
-const STORE_NAME = 'lc-repair-appointments';
-const KEY = 'appointments.json';
+function makeCollection(storeName, key) {
+  function store() {
+    return getStore(storeName);
+  }
 
-function store() {
-  return getStore(STORE_NAME);
+  return {
+    async getAll() {
+      const data = await store().get(key, { type: 'json' });
+      return Array.isArray(data) ? data : [];
+    },
+    async saveAll(list) {
+      await store().setJSON(key, list);
+    }
+  };
 }
 
-async function getAllAppointments() {
-  const data = await store().get(KEY, { type: 'json' });
-  return Array.isArray(data) ? data : [];
-}
+const appointments = makeCollection('lc-repair-appointments', 'appointments.json');
+const reviews = makeCollection('lc-repair-reviews', 'reviews.json');
 
-async function saveAllAppointments(list) {
-  await store().setJSON(KEY, list);
-}
-
-module.exports = { getAllAppointments, saveAllAppointments };
+module.exports = {
+  getAllAppointments: appointments.getAll,
+  saveAllAppointments: appointments.saveAll,
+  getAllReviews: reviews.getAll,
+  saveAllReviews: reviews.saveAll
+};

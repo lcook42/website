@@ -238,49 +238,46 @@
         <h2>What clients have said.</h2>
         <p>A selection of feedback from recent appointments.</p>
       </div>
-      <div class="testi-grid">
-        <div class="testi-card reveal">
-          <div class="stars">
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg>
+      <div class="testi-grid" data-reviews-list>
+        <div class="testi-empty">Loading reviews…</div>
+      </div>
+
+      <div class="review-cta reveal">
+        <button type="button" class="btn btn-ghost" id="openReviewForm">Leave a Review</button>
+      </div>
+
+      <div class="review-form-wrap" id="reviewFormWrap" hidden>
+        <form id="reviewForm" class="review-form">
+          <div class="form-row">
+            <div class="field">
+              <label for="revName">Your Name</label>
+              <input id="revName" type="text" placeholder="Jordan Smith" required>
+            </div>
+            <div class="field">
+              <label for="revLoc">Neighborhood (optional)</label>
+              <input id="revLoc" type="text" placeholder="e.g. Midtown">
+            </div>
           </div>
-          <p>"Significantly more affordable than the appliance repair company I called first, and she took the time to explain what had gone wrong instead of just fixing it and leaving."</p>
-          <div class="testi-who">
-            <div class="avatar">R</div>
-            <div><div class="name">Renee T.</div><div class="loc">Decatur, GA</div></div>
+          <div class="field full" style="margin-bottom:16px;">
+            <label>Rating</label>
+            <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Rating">
+              <button type="button" class="star-btn" data-value="1" aria-label="1 star">★</button>
+              <button type="button" class="star-btn" data-value="2" aria-label="2 stars">★</button>
+              <button type="button" class="star-btn" data-value="3" aria-label="3 stars">★</button>
+              <button type="button" class="star-btn" data-value="4" aria-label="4 stars">★</button>
+              <button type="button" class="star-btn" data-value="5" aria-label="5 stars">★</button>
+            </div>
           </div>
-        </div>
-        <div class="testi-card reveal">
-          <div class="stars">
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg>
+          <div class="field full" style="margin-bottom:16px;">
+            <label for="revText">Your Review</label>
+            <textarea id="revText" placeholder="How did it go?" required></textarea>
           </div>
-          <p>"Fixed my recliner motor in about twenty minutes and didn't try to sell me anything I didn't need. Professional and straightforward from start to finish."</p>
-          <div class="testi-who">
-            <div class="avatar">M</div>
-            <div><div class="name">Marcus D.</div><div class="loc">East Atlanta</div></div>
+          <div class="form-foot">
+            <button type="submit" class="btn btn-coral">Submit Review</button>
+            <p>Only 5-star reviews are shown publicly.</p>
           </div>
-        </div>
-        <div class="testi-card reveal">
-          <div class="stars">
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg>
-          </div>
-          <p>"Resolved a persistent Wi‑Fi dead zone for a fraction of what I'd already spent on a mesh router I didn't end up needing. I wish I'd called her first."</p>
-          <div class="testi-who">
-            <div class="avatar">P</div>
-            <div><div class="name">Priya S.</div><div class="loc">Sandy Springs</div></div>
-          </div>
-        </div>
+          <div class="form-msg" id="reviewMsg"></div>
+        </form>
       </div>
     </div>
   </section>

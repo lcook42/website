@@ -278,6 +278,23 @@
   .testi-who .name{font-size:13.5px; font-weight:600; color:var(--ink-900);}
   .testi-who .loc{font-family:var(--font-mono); font-size:11px; color:var(--ink-500);}
 
+  .testi-empty{
+    grid-column:1/-1; text-align:center; padding:48px 24px; color:var(--ink-500);
+    font-family:var(--font-mono); font-size:13.5px; border:1.5px dashed var(--line); border-radius:16px;
+  }
+  .review-cta{text-align:center; margin-top:28px;}
+  .review-form-wrap{
+    max-width:640px; margin:28px auto 0; background:var(--paper); border:1.5px solid var(--line);
+    border-radius:16px; padding:32px;
+  }
+  .star-picker{display:flex; gap:6px;}
+  .star-btn{
+    background:none; border:none; font-size:30px; line-height:1; cursor:pointer; color:var(--ink-300);
+    padding:2px; transition:color .12s ease, transform .12s ease;
+  }
+  .star-btn:hover, .star-btn:focus-visible{transform:scale(1.12);}
+  .star-btn.is-active{color:var(--yellow);}
+
   /* ---------- FAQ ---------- */
   .faq-list{max-width:800px;}
   .faq-item{border-bottom:1px solid var(--line);}
